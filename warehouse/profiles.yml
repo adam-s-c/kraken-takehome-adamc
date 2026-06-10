@@ -1,0 +1,11 @@
+# Local profile so candidates don't touch ~/.dbt/profiles.yml.
+# dbt-duckdb picks this up automatically when run from inside this folder.
+
+kraken_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/kraken_warehouse.duckdb
+      schema: main
+      threads: 4

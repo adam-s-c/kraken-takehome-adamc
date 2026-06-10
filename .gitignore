@@ -1,0 +1,12 @@
+# Python virtual environment
+.venv/
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Claude Code local settings
+.claude/
+
+# OS cruft
+.DS_Store

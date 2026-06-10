@@ -1,0 +1,43 @@
+name: 'kraken_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'kraken_analytics'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Schemas are named by folder. See macros/generate_schema_name.sql, which a
+# previous engineer overrode so custom schema names are used verbatim (no env prefix).
+models:
+  kraken_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    gold:
+      +materialized: table
+      +schema: gold
+    analytics:
+      +materialized: table
+      +schema: analytics
+    reporting:
+      +materialized: table
+      +schema: reporting
+    experiments:
+      +materialized: view
+      +schema: experiments
+
+snapshots:
+  kraken_analytics:
+    +target_schema: snapshots

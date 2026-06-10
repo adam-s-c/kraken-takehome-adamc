@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Bronze — ingestion from the fleet's logbook systems and the ship registry."
+    schema: raw
+    tables:
+      - name: captains
+        description: "One row per captain."
+        columns:
+          - name: captain_id
+            # tests:
+            #   - unique      # disabled 2025-11 — was failing, see #data-eng thread
+            #   - not_null
+      - name: raids
+        description: "One row per raid attempt. status in (plundered, abandoned, repelled)."
+      - name: plunder_sales
+        description: "Revenue from fencing plunder. status in (settled, disputed). Amounts in bits (8 bits = 1 piece of eight)."
+      - name: captain_ships
+        description: "The fleet — which ships each captain commands."
+      - name: ships
+        description: "Static reference — the ship registry (150 ships)."
+      - name: ship_stats
+        description: "Long format, one row per ship per stat."
+      - name: ship_class_map
+        description: "One row per ship per class. slot 1 = primary rig."
+      - name: ship_classes
+        description: "18 ship classes."
+
+  # Hand-built view (see manual_views/create_views.sql). Not in dbt's DAG;
+  # dbt only knows it exists because this source declaration was added by hand.
+  - name: manual
+    description: "Objects created outside dbt."
+    schema: manual
+    tables:
+      - name: ship_overrides
+        description: "Fleet master's banned/nerfed ship list. Maintained by hand."

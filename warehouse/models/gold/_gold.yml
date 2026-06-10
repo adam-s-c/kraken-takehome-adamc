@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_captain
+    description: "One row per captain."
+    columns:
+      - name: captain_id
+        tests:
+          - unique
+          - not_null
+  - name: dim_ship
+    description: "Static ship attributes plus manual balance overrides."
+    columns:
+      - name: ship_id
+        tests:
+          - unique
+          - not_null
